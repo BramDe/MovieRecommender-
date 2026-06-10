@@ -1,0 +1,8 @@
+# Local virtual environment, caches, and generated artifacts.
+.venv/
+__pycache__/
+.pytest_cache/
+artifacts/
+data/raw/
+data/processed/
+.env

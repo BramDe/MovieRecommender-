@@ -1,0 +1,36 @@
+[build-system]
+# Build backend configuration for editable installs and packaging.
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Project metadata and runtime dependencies for the movie recommender app.
+name = "movie-recommender"
+version = "0.1.0"
+description = "AI-powered semantic movie recommender using TMDB data, embeddings, and Gradio."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "gradio>=4.0",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "sentence-transformers>=3.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Extra tools used only during development and testing.
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+# Console entry point exposed after installation.
+movie-recommender = "movie_recommender.cli:main"
+
+[tool.setuptools]
+# Package discovery settings for the source package layout.
+include-package-data = true
+
+[tool.setuptools.packages.find]
+# Include only the application package and nested modules.
+where = ["."]
+include = ["movie_recommender*"]
